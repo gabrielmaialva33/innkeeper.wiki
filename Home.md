@@ -66,7 +66,9 @@
 
 ## 🌟 What is Innkeeper?
 
-**Innkeeper** is a comprehensive, modern multi-tenant hotel management system designed to streamline and modernize hotel operations. Built with cutting-edge technologies including **AdonisJS v6** backend and **React 19** with **Inertia.js** frontend, it provides a complete solution for managing multiple hotel properties from a single platform.
+**Innkeeper** is a comprehensive, modern multi-tenant hotel management system designed to streamline and modernize hotel
+operations. Built with cutting-edge technologies including **AdonisJS v6** backend and **React 19** with **Inertia.js**
+frontend, it provides a complete solution for managing multiple hotel properties from a single platform.
 
 ### ✨ Key Highlights
 
@@ -124,7 +126,8 @@ This system addresses the complex needs of:
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](https://github.com/gabrielmaialva33/innkeeper/blob/main/LICENSE) file for details.
+This project is licensed under the MIT License - see
+the [LICENSE](https://github.com/gabrielmaialva33/innkeeper/blob/main/LICENSE) file for details.
 
 ---
 
