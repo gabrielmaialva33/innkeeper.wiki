@@ -8,9 +8,12 @@
 
 ## 📋 Overview
 
-Innkeeper is built using a modern, scalable architecture that supports multi-tenancy, high availability, and enterprise-grade performance. This document provides a comprehensive overview of the system's architecture, design patterns, and technical decisions.
+Innkeeper is built using a modern, scalable architecture that supports multi-tenancy, high availability, and
+enterprise-grade performance. This document provides a comprehensive overview of the system's architecture, design
+patterns, and technical decisions.
 
 **Key Architectural Principles:**
+
 - **Multi-tenant by design** - Single codebase serving multiple organizations
 - **Domain-driven design** - Clear separation of business domains
 - **Event-driven architecture** - Loose coupling through events
@@ -156,43 +159,43 @@ sequenceDiagram
 
 ### Backend Technologies
 
-| Component | Technology | Purpose |
-|-----------|------------|---------|
-| **Runtime** | Node.js 20+ | JavaScript runtime environment |
-| **Framework** | AdonisJS 6 | Full-stack web framework |
-| **Language** | TypeScript | Type-safe JavaScript |
-| **Database** | PostgreSQL 15+ | Primary data storage |
-| **Cache** | Redis 7+ | Session storage and caching |
-| **Queue** | Bull Queue | Background job processing |
-| **ORM** | Lucid ORM | Database abstraction layer |
-| **Validation** | VineJS | Request validation |
-| **Authentication** | AdonisJS Auth | User authentication |
-| **Authorization** | Custom RBAC | Role-based access control |
+| Component          | Technology     | Purpose                        |
+|--------------------|----------------|--------------------------------|
+| **Runtime**        | Node.js 20+    | JavaScript runtime environment |
+| **Framework**      | AdonisJS 6     | Full-stack web framework       |
+| **Language**       | TypeScript     | Type-safe JavaScript           |
+| **Database**       | PostgreSQL 15+ | Primary data storage           |
+| **Cache**          | Redis 7+       | Session storage and caching    |
+| **Queue**          | Bull Queue     | Background job processing      |
+| **ORM**            | Lucid ORM      | Database abstraction layer     |
+| **Validation**     | VineJS         | Request validation             |
+| **Authentication** | AdonisJS Auth  | User authentication            |
+| **Authorization**  | Custom RBAC    | Role-based access control      |
 
 ### Frontend Technologies
 
-| Component | Technology | Purpose |
-|-----------|------------|---------|
-| **Framework** | React 18+ | User interface library |
-| **Language** | TypeScript | Type-safe JavaScript |
-| **Bundler** | Vite | Fast build tool |
-| **Styling** | Tailwind CSS | Utility-first CSS framework |
-| **State Management** | Zustand | Lightweight state management |
-| **HTTP Client** | Axios | API communication |
-| **Forms** | React Hook Form | Form handling |
-| **UI Components** | Headless UI | Accessible UI components |
+| Component            | Technology      | Purpose                      |
+|----------------------|-----------------|------------------------------|
+| **Framework**        | React 18+       | User interface library       |
+| **Language**         | TypeScript      | Type-safe JavaScript         |
+| **Bundler**          | Vite            | Fast build tool              |
+| **Styling**          | Tailwind CSS    | Utility-first CSS framework  |
+| **State Management** | Zustand         | Lightweight state management |
+| **HTTP Client**      | Axios           | API communication            |
+| **Forms**            | React Hook Form | Form handling                |
+| **UI Components**    | Headless UI     | Accessible UI components     |
 
 ### Infrastructure & DevOps
 
-| Component | Technology | Purpose |
-|-----------|------------|---------|
-| **Web Server** | Nginx | Reverse proxy and static files |
-| **Process Manager** | PM2 | Node.js process management |
-| **Containerization** | Docker | Application containerization |
-| **Orchestration** | Docker Compose | Multi-container applications |
-| **Monitoring** | Prometheus + Grafana | Metrics and monitoring |
-| **Logging** | Winston + ELK Stack | Centralized logging |
-| **CI/CD** | GitHub Actions | Automated deployment |
+| Component            | Technology           | Purpose                        |
+|----------------------|----------------------|--------------------------------|
+| **Web Server**       | Nginx                | Reverse proxy and static files |
+| **Process Manager**  | PM2                  | Node.js process management     |
+| **Containerization** | Docker               | Application containerization   |
+| **Orchestration**    | Docker Compose       | Multi-container applications   |
+| **Monitoring**       | Prometheus + Grafana | Metrics and monitoring         |
+| **Logging**          | Winston + ELK Stack  | Centralized logging            |
+| **CI/CD**            | GitHub Actions       | Automated deployment           |
 
 ---
 
@@ -233,11 +236,13 @@ erDiagram
 ### Data Partitioning Strategy
 
 #### Horizontal Partitioning (Sharding)
+
 - **By Organization**: Each organization's data can be logically separated
 - **By Date**: Historical data can be archived to separate partitions
 - **By Geography**: Multi-region deployments with data locality
 
 #### Vertical Partitioning
+
 - **Hot vs Cold Data**: Frequently accessed vs archived data
 - **Read vs Write**: Separate read replicas for reporting
 - **Sensitive Data**: PII data in separate encrypted tables
@@ -291,11 +296,13 @@ graph TB
 ### Service Communication Patterns
 
 #### Synchronous Communication
+
 - **HTTP/REST APIs**: For real-time operations
 - **Direct Database Access**: Within same service boundary
 - **Caching Layer**: Redis for frequently accessed data
 
 #### Asynchronous Communication
+
 - **Event Bus**: Domain events for loose coupling
 - **Job Queues**: Background processing
 - **Webhooks**: External system notifications
@@ -338,24 +345,28 @@ sequenceDiagram
 ### Security Layers
 
 #### 1. Network Security
+
 - **HTTPS/TLS 1.3**: All communications encrypted
 - **CORS Policy**: Controlled cross-origin requests
 - **Rate Limiting**: DDoS protection and abuse prevention
 - **IP Whitelisting**: Restricted admin access
 
 #### 2. Application Security
+
 - **Input Validation**: All inputs validated and sanitized
 - **SQL Injection Prevention**: Parameterized queries only
 - **XSS Protection**: Content Security Policy headers
 - **CSRF Protection**: Token-based CSRF prevention
 
 #### 3. Data Security
+
 - **Encryption at Rest**: Database encryption
 - **Encryption in Transit**: TLS for all communications
 - **PII Protection**: Sensitive data hashing/encryption
 - **Audit Logging**: Complete audit trail
 
 #### 4. Access Control
+
 - **Role-Based Access Control (RBAC)**: Granular permissions
 - **Multi-Factor Authentication**: Optional 2FA/MFA
 - **Session Management**: Secure session handling
@@ -412,18 +423,21 @@ graph TB
 ### Performance Optimization Strategies
 
 #### 1. Database Optimization
+
 - **Connection Pooling**: Efficient database connections
 - **Query Optimization**: Indexed queries and query planning
 - **Read Replicas**: Separate read and write operations
 - **Caching**: Redis for frequently accessed data
 
 #### 2. Application Optimization
+
 - **Code Splitting**: Lazy loading of application modules
 - **Asset Optimization**: Minification and compression
 - **CDN Integration**: Static asset delivery
 - **HTTP/2**: Multiplexed connections
 
 #### 3. Infrastructure Optimization
+
 - **Auto Scaling**: Dynamic resource allocation
 - **Load Balancing**: Traffic distribution
 - **Geographic Distribution**: Multi-region deployment
@@ -469,6 +483,7 @@ graph LR
 ### Event Types
 
 #### Reservation Events
+
 - `ReservationCreated`
 - `ReservationModified`
 - `ReservationCancelled`
@@ -476,17 +491,20 @@ graph LR
 - `CheckOutCompleted`
 
 #### Payment Events
+
 - `PaymentProcessed`
 - `PaymentFailed`
 - `RefundIssued`
 - `InvoiceGenerated`
 
 #### Guest Events
+
 - `GuestRegistered`
 - `GuestProfileUpdated`
 - `LoyaltyPointsEarned`
 
 #### Room Events
+
 - `RoomStatusChanged`
 - `MaintenanceScheduled`
 - `CleaningCompleted`
@@ -537,18 +555,21 @@ graph TB
 ### Key Metrics
 
 #### Application Metrics
+
 - **Response Time**: API endpoint performance
 - **Throughput**: Requests per second
 - **Error Rate**: 4xx/5xx error percentages
 - **Availability**: Uptime and health checks
 
 #### Business Metrics
+
 - **Reservation Volume**: Bookings per time period
 - **Revenue Metrics**: Daily/monthly revenue tracking
 - **Occupancy Rates**: Room utilization statistics
 - **Guest Satisfaction**: Review scores and feedback
 
 #### Infrastructure Metrics
+
 - **CPU Usage**: Server resource utilization
 - **Memory Usage**: RAM consumption patterns
 - **Disk I/O**: Storage performance metrics
@@ -589,7 +610,7 @@ services:
     depends_on:
       - database
       - redis
-    
+
   database:
     image: postgres:15
     environment:
@@ -598,12 +619,12 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
-    
+
   redis:
     image: redis:7-alpine
     volumes:
       - redis_data:/data
-    
+
   nginx:
     image: nginx:alpine
     ports:
@@ -649,18 +670,21 @@ graph LR
 ### Environment Strategy
 
 #### Local Development
+
 - **Hot Reloading**: Instant code changes
 - **Debug Mode**: Detailed error messages
 - **Mock Services**: External service simulation
 - **Seed Data**: Consistent test data
 
 #### Staging Environment
+
 - **Production Mirror**: Identical to production
 - **Integration Testing**: End-to-end testing
 - **Performance Testing**: Load and stress testing
 - **Security Testing**: Vulnerability scanning
 
 #### Production Environment
+
 - **High Availability**: Multiple instances
 - **Monitoring**: Comprehensive observability
 - **Backup Strategy**: Automated backups
@@ -673,32 +697,40 @@ graph LR
 ### Key Design Decisions
 
 #### 1. Multi-Tenancy Approach
+
 **Decision**: Single database with row-level security
-**Rationale**: 
+**Rationale**:
+
 - Cost-effective for SaaS model
 - Easier maintenance and updates
 - Better resource utilization
 - Simplified backup and disaster recovery
 
 #### 2. Technology Stack
+
 **Decision**: Node.js + TypeScript + AdonisJS
 **Rationale**:
+
 - Rapid development and prototyping
 - Strong typing with TypeScript
 - Mature ecosystem and community
 - Excellent performance for I/O operations
 
 #### 3. Database Choice
+
 **Decision**: PostgreSQL as primary database
 **Rationale**:
+
 - ACID compliance for financial data
 - Advanced features (JSON, full-text search)
 - Excellent performance and scalability
 - Strong community and tooling
 
 #### 4. Caching Strategy
+
 **Decision**: Redis for caching and sessions
 **Rationale**:
+
 - High performance in-memory storage
 - Rich data structures
 - Pub/sub capabilities for real-time features
