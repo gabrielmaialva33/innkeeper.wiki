@@ -303,7 +303,7 @@ sudo systemctl status certbot.timer
 ### Environment Variables Reference
 
 | Variable         | Description                | Default       | Required |
-| ---------------- | -------------------------- | ------------- | -------- |
+|------------------|----------------------------|---------------|----------|
 | `NODE_ENV`       | Application environment    | `development` | Yes      |
 | `PORT`           | Server port                | `3333`        | No       |
 | `HOST`           | Server host                | `localhost`   | No       |
