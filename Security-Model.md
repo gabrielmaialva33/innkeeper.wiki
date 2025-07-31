@@ -8,9 +8,12 @@
 
 ## 📋 Overview
 
-Innkeeper implements a robust, multi-layered security model designed to protect sensitive hotel and guest data while maintaining compliance with industry standards. The security architecture follows defense-in-depth principles, incorporating multiple security layers from network to application level.
+Innkeeper implements a robust, multi-layered security model designed to protect sensitive hotel and guest data while
+maintaining compliance with industry standards. The security architecture follows defense-in-depth principles,
+incorporating multiple security layers from network to application level.
 
 **Key Security Principles:**
+
 - **Zero Trust Architecture** - Never trust, always verify
 - **Defense in Depth** - Multiple security layers
 - **Principle of Least Privilege** - Minimal access rights
@@ -79,7 +82,7 @@ Innkeeper supports multiple authentication methods:
 // Authentication configuration
 export default defineConfig({
   default: 'web',
-  
+
   guards: {
     web: {
       driver: 'session',
@@ -193,10 +196,10 @@ erDiagram
 export default class Permission extends BaseModel {
   @column()
   declare resource: string  // e.g., 'hotel', 'reservation', 'guest'
-  
+
   @column()
   declare action: string    // e.g., 'create', 'read', 'update', 'delete'
-  
+
   @column()
   declare context: string   // e.g., 'own', 'organization', 'any'
 
@@ -216,22 +219,22 @@ export default class Permission extends BaseModel {
 // Permission-based authorization
 export default class PermissionMiddleware {
   async handle(
-    { auth, response }: HttpContext,
+    {auth, response}: HttpContext,
     next: NextFn,
     options: { permission: string }
   ) {
     const user = auth.user!
-    
+
     // Check if user has required permission
     const hasPermission = await this.checkPermission(user, options.permission)
-    
+
     if (!hasPermission) {
       return response.forbidden({
         error: 'Insufficient permissions',
         required: options.permission
       })
     }
-    
+
     return next()
   }
 
@@ -268,19 +271,19 @@ export default class PermissionMiddleware {
 ```typescript
 // Tenant context middleware for data isolation
 export default class TenantContextMiddleware {
-  async handle({ auth, response }: HttpContext, next: NextFn) {
+  async handle({auth, response}: HttpContext, next: NextFn) {
     try {
       const organizationId = auth.user?.organization_id
-      
+
       if (!organizationId) {
         return await next()
       }
-      
+
       // Set PostgreSQL session variable for RLS
       await db.rawQuery('SELECT set_current_organization(?)', [organizationId])
-      
+
       return await next()
-      
+
     } catch (error) {
       return response.status(500).json({
         error: 'Failed to set tenant context'
@@ -294,20 +297,23 @@ export default class TenantContextMiddleware {
 
 ```sql
 -- Enable RLS on tenant-specific tables
-ALTER TABLE hotels ENABLE ROW LEVEL SECURITY;
-ALTER TABLE reservations ENABLE ROW LEVEL SECURITY;
-ALTER TABLE guests ENABLE ROW LEVEL SECURITY;
+ALTER TABLE hotels
+  ENABLE ROW LEVEL SECURITY;
+ALTER TABLE reservations
+  ENABLE ROW LEVEL SECURITY;
+ALTER TABLE guests
+  ENABLE ROW LEVEL SECURITY;
 
 -- Create tenant isolation policies
 CREATE POLICY tenant_isolation_policy ON hotels
-    FOR ALL
-    TO application_role
-    USING (organization_id = current_setting('app.current_organization')::INTEGER);
+  FOR ALL
+  TO application_role
+  USING (organization_id = current_setting('app.current_organization')::INTEGER);
 
 CREATE POLICY tenant_isolation_policy ON reservations
-    FOR ALL
-    TO application_role
-    USING (organization_id = current_setting('app.current_organization')::INTEGER);
+  FOR ALL
+  TO application_role
+  USING (organization_id = current_setting('app.current_organization')::INTEGER);
 ```
 
 ### Tenant Security Validation
@@ -315,18 +321,18 @@ CREATE POLICY tenant_isolation_policy ON reservations
 ```typescript
 // Validate tenant access in controllers
 export default class HotelsController {
-  async show({ params, auth, response }: HttpContext) {
+  async show({params, auth, response}: HttpContext) {
     const hotel = await Hotel.find(params.id)
-    
+
     if (!hotel) {
-      return response.notFound({ message: 'Hotel not found' })
+      return response.notFound({message: 'Hotel not found'})
     }
-    
+
     // Validate tenant ownership
     if (hotel.organization_id !== auth.user!.organization_id) {
-      return response.forbidden({ message: 'Access denied' })
+      return response.forbidden({message: 'Access denied'})
     }
-    
+
     return hotel
   }
 }
@@ -368,14 +374,14 @@ export default defineConfig({
 // PII data encryption
 export class DataProtection {
   private static encryptionKey = Env.get('ENCRYPTION_KEY')
-  
+
   static async encryptPII(data: string): Promise<string> {
     const cipher = crypto.createCipher('aes-256-cbc', this.encryptionKey)
     let encrypted = cipher.update(data, 'utf8', 'hex')
     encrypted += cipher.final('hex')
     return encrypted
   }
-  
+
   static async decryptPII(encryptedData: string): Promise<string> {
     const decipher = crypto.createDecipher('aes-256-cbc', this.encryptionKey)
     let decrypted = decipher.update(encryptedData, 'hex', 'utf8')
@@ -410,11 +416,11 @@ export class DataMasking {
     const maskedUsername = username.slice(0, 2) + '*'.repeat(username.length - 2)
     return `${maskedUsername}@${domain}`
   }
-  
+
   static maskPhone(phone: string): string {
     return phone.replace(/(\d{3})\d{4}(\d{4})/, '$1****$2')
   }
-  
+
   static maskCreditCard(cardNumber: string): string {
     return cardNumber.replace(/\d(?=\d{4})/g, '*')
   }
@@ -431,7 +437,7 @@ export class DataMasking {
 // API rate limiting configuration
 export default defineConfig({
   default: 'redis',
-  
+
   stores: {
     redis: {
       connectionName: 'main',
@@ -467,10 +473,10 @@ export class SecurityValidator {
       name: vine.string().trim().escape(),
       email: vine.string().email().normalizeEmail(),
       phone: vine.string().regex(/^\+?[\d\s\-\(\)]+$/),
-      
+
       // SQL injection prevention (handled by ORM)
       search: vine.string().trim().maxLength(100),
-      
+
       // File upload validation
       file: vine.file({
         size: '10mb',
@@ -492,7 +498,7 @@ export default defineConfig({
       'https://yourdomain.com',
       'https://app.yourdomain.com',
     ]
-    
+
     if (!origin || allowedOrigins.includes(origin)) {
       callback(null, true)
     } else {
@@ -539,7 +545,7 @@ export class AuditService {
     const suspiciousLogins = await this.detectSuspiciousLogins()
     const failedAttempts = await this.detectFailedAttempts()
     const dataExfiltration = await this.detectDataExfiltration()
-    
+
     return [...suspiciousLogins, ...failedAttempts, ...dataExfiltration]
   }
 }
@@ -611,19 +617,19 @@ export default class AuditLog extends BaseModel {
 export class SecurityMonitor {
   async detectAnomalies(): Promise<SecurityAnomaly[]> {
     const anomalies: SecurityAnomaly[] = []
-    
+
     // Detect unusual login patterns
     const unusualLogins = await this.detectUnusualLogins()
     anomalies.push(...unusualLogins)
-    
+
     // Detect privilege escalation attempts
     const privilegeEscalation = await this.detectPrivilegeEscalation()
     anomalies.push(...privilegeEscalation)
-    
+
     // Detect data access anomalies
     const dataAnomalies = await this.detectDataAccessAnomalies()
     anomalies.push(...dataAnomalies)
-    
+
     return anomalies
   }
 
@@ -682,14 +688,14 @@ graph TB
 
 ### STRIDE Threat Analysis
 
-| Threat | Description | Mitigation |
-|--------|-------------|------------|
-| **Spoofing** | Identity impersonation | Multi-factor authentication, JWT tokens |
-| **Tampering** | Data modification | Input validation, checksums, audit logs |
-| **Repudiation** | Denial of actions | Comprehensive audit logging, digital signatures |
-| **Information Disclosure** | Unauthorized data access | Encryption, access controls, data masking |
-| **Denial of Service** | Service unavailability | Rate limiting, load balancing, monitoring |
-| **Elevation of Privilege** | Unauthorized access escalation | RBAC, principle of least privilege |
+| Threat                     | Description                    | Mitigation                                      |
+|----------------------------|--------------------------------|-------------------------------------------------|
+| **Spoofing**               | Identity impersonation         | Multi-factor authentication, JWT tokens         |
+| **Tampering**              | Data modification              | Input validation, checksums, audit logs         |
+| **Repudiation**            | Denial of actions              | Comprehensive audit logging, digital signatures |
+| **Information Disclosure** | Unauthorized data access       | Encryption, access controls, data masking       |
+| **Denial of Service**      | Service unavailability         | Rate limiting, load balancing, monitoring       |
+| **Elevation of Privilege** | Unauthorized access escalation | RBAC, principle of least privilege              |
 
 ### Risk Assessment Matrix
 
@@ -699,7 +705,7 @@ export class RiskAssessment {
   static assessRisk(threat: Threat): RiskLevel {
     const impact = this.calculateImpact(threat)
     const likelihood = this.calculateLikelihood(threat)
-    
+
     return this.determineRiskLevel(impact, likelihood)
   }
 
@@ -722,25 +728,27 @@ export class RiskAssessment {
 ### Secure Development Guidelines
 
 #### 1. Input Validation
+
 ```typescript
 // Always validate and sanitize inputs
 export class SecureController {
-  async create({ request, response }: HttpContext) {
+  async create({request, response}: HttpContext) {
     // Validate input
     const payload = await request.validateUsing(createValidator)
-    
+
     // Sanitize data
     const sanitizedData = this.sanitizeInput(payload)
-    
+
     // Process with sanitized data
     const result = await Service.create(sanitizedData)
-    
+
     return response.created(result)
   }
 }
 ```
 
 #### 2. Error Handling
+
 ```typescript
 // Secure error handling - don't expose sensitive information
 export class ErrorHandler {
@@ -753,7 +761,7 @@ export class ErrorHandler {
       ip: ctx.request.ip(),
       url: ctx.request.url(),
     })
-    
+
     // Return sanitized error to client
     if (error.status === 422) {
       return ctx.response.status(422).json({
@@ -761,7 +769,7 @@ export class ErrorHandler {
         details: error.messages // Only validation messages
       })
     }
-    
+
     // Generic error for security
     return ctx.response.status(500).json({
       error: 'Internal server error'
@@ -771,6 +779,7 @@ export class ErrorHandler {
 ```
 
 #### 3. Secure Configuration
+
 ```typescript
 // Environment-based security configuration
 export class SecurityConfig {
@@ -784,13 +793,13 @@ export class SecurityConfig {
         sameSite: 'strict',
         maxAge: '2h',
       },
-      
+
       // CSRF protection
       csrf: {
         enabled: true,
         exceptRoutes: ['/api/webhooks/*'],
       },
-      
+
       // Content Security Policy
       csp: {
         directives: {
@@ -858,16 +867,16 @@ export class SecurityMaintenance {
   async performSecurityTasks(): Promise<void> {
     // Rotate encryption keys
     await this.rotateEncryptionKeys()
-    
+
     // Clean up old audit logs
     await this.cleanupAuditLogs()
-    
+
     // Update security policies
     await this.updateSecurityPolicies()
-    
+
     // Scan for vulnerabilities
     await this.performVulnerabilityScan()
-    
+
     // Generate security reports
     await this.generateSecurityReports()
   }
@@ -880,7 +889,7 @@ export class SecurityMaintenance {
     // Remove logs older than retention period
     const retentionDays = 365
     await AuditLog.query()
-      .where('created_at', '<', DateTime.now().minus({ days: retentionDays }))
+      .where('created_at', '<', DateTime.now().minus({days: retentionDays}))
       .delete()
   }
 }
@@ -937,12 +946,12 @@ export class PCICompliance {
     if (cardData.number && cardData.number.length > 6) {
       throw new Error('Full card number storage not allowed')
     }
-    
+
     // Validate CVV is not stored
     if (cardData.cvv) {
       throw new Error('CVV storage not allowed')
     }
-    
+
     return true
   }
 
