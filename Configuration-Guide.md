@@ -8,7 +8,9 @@
 
 ## 📋 Overview
 
-This guide covers all configuration options available in Innkeeper, from basic environment variables to advanced system settings. Proper configuration ensures optimal performance, security, and functionality for your hotel management system.
+This guide covers all configuration options available in Innkeeper, from basic environment variables to advanced system
+settings. Proper configuration ensures optimal performance, security, and functionality for your hotel management
+system.
 
 **Prerequisites**: Complete the [Installation Guide](Installation-Guide) and [Quick Start](Quick-Start) first.
 
@@ -250,7 +252,7 @@ Configure email templates in `config/mail.ts`:
 ```typescript
 export default defineConfig({
   default: Env.get('MAIL_MAILER'),
-  
+
   mailers: {
     smtp: {
       driver: 'smtp',
@@ -291,7 +293,7 @@ export default defineConfig({
 // config/auth.ts
 export default defineConfig({
   default: 'web',
-  
+
   guards: {
     web: {
       driver: 'session',
@@ -361,7 +363,7 @@ export default defineConfig({
 // config/limiter.ts
 export default defineConfig({
   default: 'redis',
-  
+
   stores: {
     redis: {
       connectionName: 'main',
@@ -396,7 +398,7 @@ export default defineConfig({
 // config/drive.ts
 export default defineConfig({
   default: 'local',
-  
+
   disks: {
     local: {
       driver: 'fs',
@@ -424,7 +426,7 @@ S3_ENDPOINT=https://s3.amazonaws.com
 // config/drive.ts - S3 configuration
 export default defineConfig({
   default: 's3',
-  
+
   disks: {
     s3: {
       driver: 's3',
@@ -446,27 +448,27 @@ export default defineConfig({
 // config/bodyparser.ts
 export default defineConfig({
   whitelistedMethods: ['POST', 'PUT', 'PATCH', 'DELETE'],
-  
+
   json: {
     encoding: 'utf8',
     limit: '1mb',
     strict: true,
     types: ['application/json', 'application/json-patch+json'],
   },
-  
+
   form: {
     encoding: 'utf8',
     limit: '1mb',
     queryString: {},
     types: ['application/x-www-form-urlencoded'],
   },
-  
+
   raw: {
     encoding: 'utf8',
     limit: '1mb',
     types: ['text/*'],
   },
-  
+
   multipart: {
     autoProcess: true,
     processManually: [],
@@ -522,11 +524,11 @@ export default defineConfig({
     // Advance booking limits
     max_advance_days: 365,
     min_advance_hours: 2,
-    
+
     // Cancellation policies
     free_cancellation_hours: 24,
     partial_refund_hours: 48,
-    
+
     // Overbooking settings
     allow_overbooking: false,
     overbooking_percentage: 5,
@@ -544,7 +546,7 @@ export default defineConfig({
     require_deposit: true,
     deposit_percentage: 50,
     payment_timeout_minutes: 15,
-    
+
     // Supported currencies
     default_currency: 'USD',
     supported_currencies: ['USD', 'EUR', 'GBP', 'BRL'],
@@ -555,7 +557,7 @@ export default defineConfig({
     send_confirmation: true,
     send_reminders: true,
     reminder_hours_before: 24,
-    
+
     // SMS notifications (if enabled)
     sms_enabled: false,
     sms_provider: 'twilio',
@@ -573,7 +575,7 @@ export default defineConfig({
 // config/logger.ts
 export default defineConfig({
   default: 'app',
-  
+
   loggers: {
     app: {
       enabled: true,
@@ -766,7 +768,7 @@ if (Env.get('NODE_ENV') === 'development') {
 // config/cache.ts
 export default defineConfig({
   default: 'redis',
-  
+
   stores: {
     redis: {
       driver: 'redis',
@@ -777,10 +779,10 @@ export default defineConfig({
 
   // Cache strategies
   strategies: {
-    hotels: { ttl: 86400 }, // 24 hours
-    room_types: { ttl: 43200 }, // 12 hours
-    amenities: { ttl: 86400 }, // 24 hours
-    user_sessions: { ttl: 7200 }, // 2 hours
+    hotels: {ttl: 86400}, // 24 hours
+    room_types: {ttl: 43200}, // 12 hours
+    amenities: {ttl: 86400}, // 24 hours
+    user_sessions: {ttl: 7200}, // 2 hours
   },
 })
 ```
@@ -801,7 +803,7 @@ export default defineConfig({
       () => import('#middleware/cors_middleware'),
       () => import('#middleware/tenant_context_middleware'),
     ],
-    
+
     named: {
       auth: () => import('#middleware/auth_middleware'),
       guest: () => import('#middleware/guest_middleware'),
@@ -819,7 +821,7 @@ export default defineConfig({
 export default defineConfig({
   bail: true,
   existsStrict: true,
-  
+
   // Custom validation rules
   rules: {
     phone: () => import('#validators/rules/phone'),
@@ -836,12 +838,12 @@ export default defineConfig({
 // config/queue.ts
 export default defineConfig({
   default: 'redis',
-  
+
   queues: {
     redis: {
       driver: 'redis',
       connectionName: 'main',
-      
+
       // Queue settings
       defaultJobOptions: {
         removeOnComplete: 10,
