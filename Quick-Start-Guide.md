@@ -8,7 +8,9 @@
 
 ## 🎯 Overview
 
-This guide will help you set up your first hotel property in Innkeeper and perform basic operations like creating rooms, managing reservations, and handling guests. By the end of this guide, you'll have a fully functional hotel management system.
+This guide will help you set up your first hotel property in Innkeeper and perform basic operations like creating rooms,
+managing reservations, and handling guests. By the end of this guide, you'll have a fully functional hotel management
+system.
 
 **Prerequisites**: Complete the [Installation Guide](Installation-Guide) first.
 
@@ -16,7 +18,8 @@ This guide will help you set up your first hotel property in Innkeeper and perfo
 
 ## 🏨 Step 1: Create Your First Organization
 
-After installation, you'll need to create an organization (the top-level entity in Innkeeper's multi-tenant architecture).
+After installation, you'll need to create an organization (the top-level entity in Innkeeper's multi-tenant
+architecture).
 
 ### Using the Web Interface
 
@@ -26,18 +29,18 @@ After installation, you'll need to create an organization (the top-level entity 
    ```
 
 2. **Register as Super Admin**
-   - Click "Get Started" or "Sign Up"
-   - Fill in your details:
-     - Full Name: `John Doe`
-     - Email: `admin@example.com`
-     - Username: `admin`
-     - Password: `SecurePassword123!`
+  - Click "Get Started" or "Sign Up"
+  - Fill in your details:
+    - Full Name: `John Doe`
+    - Email: `admin@example.com`
+    - Username: `admin`
+    - Password: `SecurePassword123!`
 
 3. **Create Organization**
-   - Organization Name: `Demo Hotels Group`
-   - Tax ID: `12345678901`
-   - Currency: `USD`
-   - Timezone: `America/New_York`
+  - Organization Name: `Demo Hotels Group`
+  - Tax ID: `12345678901`
+  - Currency: `USD`
+  - Timezone: `America/New_York`
 
 ### Using CLI (Alternative)
 
@@ -66,7 +69,7 @@ node ace make:user \
 ### Create Hotel Property
 
 1. **Navigate to Hotels**
-   - Go to `Dashboard > Hotels > Add New Hotel`
+  - Go to `Dashboard > Hotels > Add New Hotel`
 
 2. **Basic Information**
    ```
@@ -212,6 +215,7 @@ node ace make:rooms \
 ### Assign Permissions
 
 Default permissions for roles:
+
 - **Front Desk Manager**: Reservations, Guest Management, Check-in/out
 - **Housekeeping Supervisor**: Room Status, Cleaning Schedules
 - **General Manager**: All permissions
@@ -243,9 +247,9 @@ Default permissions for roles:
    ```
 
 3. **Confirmation**
-   - System generates confirmation number: `RES-2024-001`
-   - Room automatically assigned: `101`
-   - Total amount: $300.00 (2 nights)
+  - System generates confirmation number: `RES-2024-001`
+  - Room automatically assigned: `101`
+  - Total amount: $300.00 (2 nights)
 
 ### Online Reservation (API)
 
@@ -277,23 +281,24 @@ curl -X POST http://localhost:3333/api/reservations \
 ### Guest Check-in
 
 1. **Locate Reservation**
-   - Search by confirmation number: `RES-2024-001`
-   - Or search by guest name: `Alice Smith`
+  - Search by confirmation number: `RES-2024-001`
+  - Or search by guest name: `Alice Smith`
 
 2. **Verify Guest Information**
-   - Confirm identity document
-   - Update contact information if needed
-   - Collect payment method
+  - Confirm identity document
+  - Update contact information if needed
+  - Collect payment method
 
 3. **Complete Check-in**
-   - Assign room key card
-   - Set room status to "Occupied"
-   - Generate folio
-   - Print welcome letter
+  - Assign room key card
+  - Set room status to "Occupied"
+  - Generate folio
+  - Print welcome letter
 
 ### Mobile Check-in (Optional)
 
 Guests can check-in using the mobile app:
+
 ```
 http://localhost:3333/mobile/checkin/RES-2024-001
 ```
@@ -332,21 +337,22 @@ http://localhost:3333/mobile/checkin/RES-2024-001
 ### Room Status Updates
 
 1. **After Guest Departure**
-   - Status: `Dirty`
-   - Housekeeping assigned: Maria Garcia
+  - Status: `Dirty`
+  - Housekeeping assigned: Maria Garcia
 
 2. **During Cleaning**
-   - Status: `Out of Order` (temporarily)
-   - Estimated completion: 30 minutes
+  - Status: `Out of Order` (temporarily)
+  - Estimated completion: 30 minutes
 
 3. **After Cleaning**
-   - Status: `Clean`
-   - Inspection required: Yes
-   - Ready for next guest: Yes
+  - Status: `Clean`
+  - Inspection required: Yes
+  - Ready for next guest: Yes
 
 ### Housekeeping Dashboard
 
 Access at: `Dashboard > Housekeeping`
+
 - View all room statuses
 - Assign cleaning tasks
 - Track completion times
@@ -377,6 +383,7 @@ Access at: `Dashboard > Housekeeping`
 ### Access Reports
 
 Navigate to: `Dashboard > Reports`
+
 - Daily Flash Report
 - Occupancy Statistics
 - Revenue Analysis
@@ -396,14 +403,14 @@ Navigate to: `Dashboard > Reports`
    ```
 
 2. **Email Templates**
-   - Booking confirmation
-   - Check-in instructions
-   - Check-out receipt
+  - Booking confirmation
+  - Check-in instructions
+  - Check-out receipt
 
 3. **Notification Settings**
-   - New reservation alerts
-   - Payment confirmations
-   - Housekeeping updates
+  - New reservation alerts
+  - Payment confirmations
+  - Housekeeping updates
 
 ---
 
